@@ -75,8 +75,8 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <button class="menu-toggle" type="button" :aria-expanded="menuOpen" aria-controls="site-sidebar" @click="menuOpen = !menuOpen">
-    <span>{{ menuOpen ? t('nav.close') : t('nav.menu') }}</span><span class="menu-toggle-icon" aria-hidden="true">{{ menuOpen ? '×' : '+' }}</span>
+  <button class="menu-toggle" type="button" :aria-label="menuOpen ? t('nav.close') : t('nav.menu')" :aria-expanded="menuOpen" aria-controls="site-sidebar" @click="menuOpen = !menuOpen">
+    <span class="menu-toggle-icon" :class="{ 'is-open': menuOpen }" aria-hidden="true"><span></span><span></span><span></span></span>
   </button>
   <div v-if="menuOpen" class="sidebar-scrim" aria-hidden="true" @click="closeMenu"></div>
   <header id="site-sidebar" class="site-sidebar" :class="{ 'is-open': menuOpen }">
