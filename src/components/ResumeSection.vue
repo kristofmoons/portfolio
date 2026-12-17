@@ -1,14 +1,19 @@
 <script setup>
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-const { t } = useI18n()
-const cvUrl = `${import.meta.env.BASE_URL}images/cv.pdf`
+const { t, locale } = useI18n()
+const cvUrl = computed(() => `${import.meta.env.BASE_URL}images/${locale.value === 'en' ? 'cv.pdf' : 'cv-verbeterd.pdf'}`)
 const internships = [
   {
+    company: 'PeopleWare',
+    period: 'resume.peoplewarePeriod',
     title: 'resume.peoplewareTitle',
     description: 'resume.peopleware',
   },
   {
+    company: 'XP Days',
+    period: 'resume.xpPeriod',
     title: 'resume.xpTitle',
     description: 'resume.xp',
   },
@@ -24,12 +29,13 @@ const highlights = ['bulletFrontend', 'bulletTracking', 'bulletCampaigns', 'bull
         <div class="resume-timeline">
           <article class="timeline-entry">
             <span class="timeline-marker" aria-hidden="true"></span>
-            <p class="entry-institution">Thomas More</p>
+            <p class="entry-institution">Thomas More · 2020 – 2023</p>
             <h3>{{ t('resume.degree') }}</h3>
             <p>{{ t('resume.education') }}</p>
           </article>
           <article v-for="internship in internships" :key="internship.title" class="timeline-entry internship-timeline-entry">
             <span class="timeline-marker" aria-hidden="true"></span>
+            <p class="entry-institution">{{ internship.company }} · {{ t(internship.period) }}</p>
             <h3>{{ t(internship.title) }}</h3>
             <p>{{ t(internship.description) }}</p>
           </article>
@@ -41,7 +47,7 @@ const highlights = ['bulletFrontend', 'bulletTracking', 'bulletCampaigns', 'bull
         <div class="resume-timeline">
           <article class="timeline-entry">
             <span class="timeline-marker" aria-hidden="true"></span>
-            <p class="entry-institution">{{ t('resume.dad') }}</p>
+            <p class="entry-institution">{{ t('resume.dad') }} · {{ t('resume.dadPeriod') }}</p>
             <h3>{{ t('resume.role') }}</h3>
             <p>{{ t('resume.dadIntro') }}</p>
             <p>{{ t('resume.dadWork') }}</p>

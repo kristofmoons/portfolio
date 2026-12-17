@@ -6,11 +6,13 @@ import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import {
   faCode,
   faEnvelope,
+  faFolderOpen,
   faHouse,
   faUser,
   faWandMagicSparkles,
 } from '@fortawesome/free-solid-svg-icons'
 import { faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons'
+import RubberDuck from './components/RubberDuck.vue'
 
 const route = useRoute()
 const { locale, t } = useI18n()
@@ -25,6 +27,7 @@ const navItems = [
   { id: 'about', label: 'nav.about', icon: faUser },
   { id: 'skills', label: 'nav.skills', icon: faCode },
   { id: 'resume', label: 'nav.resume', icon: faWandMagicSparkles },
+  { id: 'projects', label: 'nav.projects', icon: faFolderOpen },
   { id: 'contact', label: 'nav.contact', icon: faEnvelope },
 ]
 
@@ -48,6 +51,10 @@ function closeMenu() {
   menuOpen.value = false
 }
 
+function handleKeydown(event) {
+  if (event.key === 'Escape') closeMenu()
+}
+
 function scrollToTop() {
   window.scrollTo({ top: 0, behavior: 'smooth' })
 }
@@ -66,11 +73,13 @@ onMounted(() => {
   document.documentElement.lang = locale.value
   document.title = t('app.title')
   window.addEventListener('scroll', updateScrollState, { passive: true })
+  window.addEventListener('keydown', handleKeydown)
   updateScrollState()
 })
 
 onUnmounted(() => {
   window.removeEventListener('scroll', updateScrollState)
+  window.removeEventListener('keydown', handleKeydown)
 })
 </script>
 
@@ -107,9 +116,7 @@ onUnmounted(() => {
         </RouterLink>
       </nav>
       <div class="sidebar-footer">
-        <div class="duck-sticker">
-          <img :src="assetUrl('images/rubber-duck-clean.png')" :alt="t('app.duck')">
-        </div>
+        <RubberDuck />
       </div>
     </div>
   </header>
